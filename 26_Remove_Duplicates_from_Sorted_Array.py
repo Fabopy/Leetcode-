@@ -1,7 +1,7 @@
 class Solution:
     def removeDuplicates(self, nums: list[int]) -> int:
         underscore = []
-        for i in nums:
+        for i in nums.copy():
             c = nums.count(i)
             if c > 1:
                 nums.remove(i)
@@ -10,11 +10,7 @@ class Solution:
         k = len(nums)
         nums.extend(underscore)
         
-        return nums
-    
-underscore = []        
+        return k
+     
 nums = [1,1,1,1]      
-        
 print(Solution().removeDuplicates(nums))
-
-#%%
